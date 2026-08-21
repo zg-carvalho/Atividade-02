@@ -1,20 +1,21 @@
 import React, { useState } from 'react'
 import ProjectCard from './Componente/ProjectCard'
 import fotoPerfil from './assets/perfil.jpg'
+import fotoPerfil2 from './assets/perfil2.jpg'
+import { FaWhatsappSquare } from "react-icons/fa";
 
 import'./index.css'
 
 const meusProjetos = [
-  {id:1, titulo: "Projeto 01 - E-commerce", descricao: "uma loja virtual feita com HTML, CSS e Java"},
-  {id:2, titulo: "Projeto 02 - Portfólio", descricao: "Meu Portfólio de Apresentação Feito com tecnologia moderna"},
-  {id:3, titulo: "Projeto 03 - Registro de Ponto", descricao: "Sistema Web para registrar o Ponto dos funcionários das empresas"}
+  {id:1, titulo: "Projetos Escolar", descricao: "Espaço Virtual feito com HTML, CSS e Java"},
+  {id:2, titulo: "Provas e Atividades", descricao: "Apresentação Feito com tecnologia moderna"},
+  {id:3, titulo: "Calendário Acadêmico", descricao: "Sistema Web para Acompanhar metas e resultados da Escola"}
 ]
 
 
 function App() {
   
-  const [temaEscuro, setTemaEscuro] = useState(false)
-  const alternarTema = () => setTemaEscuro(!temaEscuro)
+
 
   const [formData, setFormData] = useState({nome:"", email:"", msg:""})
   const handleSubmit = (e)=>{
@@ -30,35 +31,46 @@ function App() {
 
   return (
 
-   <div className={`${temaEscuro ? "dark-theme" : ""}`} style={{minHeight:"100vh"}}>
+   <div>
      <header>
-       <h1>Meu Portfólio</h1>
+       
+        <div id='logo'>
+            <img src={fotoPerfil} alt='logo cabeçalho'></img>
 
+             <span id="nome-escola"> Unidade Escolar <br></br>José Amável</span>       
+        </div>
+       
+         
+      
          <nav>
             <ul>
-               <li> <a href="#sobre">Sobre Mim</a></li>
-               <li> <a href="#projetos">Projetos</a></li>
-               <li> <a href="#contato">Contato</a></li>
-               <li>
-                <button id="btn-tema" onClick={alternarTema}>
-                   {temaEscuro ? 'Claro': 'Escuro'}
-                </button>
-              </li>
+               <li> <a href="#sobre">Projetos Escolar</a></li>
+               <li> <a href="#projetos">Provas</a></li>
+               <li> <a href="#contato">Colendário Escolar</a></li>
+              <li></li>
+
             </ul>
          </nav>
+
+         <div>
+                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" className="link-whatsapp">
+                      {/* Adicionado o size de 32 pixels (pode aumentar ou diminuir esse número) */}
+                        <FaWhatsappSquare size={32} />
+                    </a>
+         </div>
 
      </header>
 
       <main>
 
-<section id="sobre">
-    <h2>Sobre Mim</h2>
-    <img src={fotoPerfil} alt='Foto de Josiel Carvalho'></img>
-    <p>Músico autodidata de Matias Olímpio (PI), cofundador da Banda Oásis, atua como guitarrista, compositor e professor, promovendo a música gospel com mensagens de fé e amor.</p>
+<section id="destaque">
+    <h2>Destaques</h2>
+    <img src={fotoPerfil2} alt='Foto Logo Destaque'></img>
+    <p>Unidade Escolar José Amável - Matias Olímpio (PI).</p>
   </section>
 
   <section id="projetos">
-    <h2>Meus Projetos</h2>
+    <h2>Notícias</h2>
        <div class="projetos-container">
         {meusProjetos.map((projeto) => (
           <ProjectCard
@@ -71,40 +83,7 @@ function App() {
        </div>
   </section>
 
-  <section id="contato">
-    <h2>Contato</h2>
-    <form onSubmit={handleSubmit}>
-      <div class="campo">
-        <label for="nome">Nome</label>
-        <input 
-        id='nome'
-        type='text'
-        value={formData.nome}
-        onChange={(e)=> setFormData({...formData, nome: e.target.value})}/>
-      </div>
-
-       <div class="campo">
-         <label for="email">E-mail</label>
-          <input 
-        id='email'
-        type='email'
-        value={formData.email}
-        onChange={(e)=> setFormData({...formData, email: e.target.value})}/>
-       </div>
-
-       <div class="campo">
-          <label for="msg">Mensagem</label>
-          <textarea 
-          id="msg"
-          value={formData.msg}
-          onChange={(e)=> setFormData({...formData, msg: e.target.value})}/>
-       </div>
-       
-      <button type="submit">Enviar Mensagem</button>
-
-    </form>
-    
-  </section>
+ 
 
 
  </main>

@@ -23,8 +23,30 @@ header {
     padding: 1rem 5%;
     display: flex;
     justify-content: space-between;
+    width: 100%;
     align-items: center;
+    
+    padding-top: 10px;    /* Ajuste o valor em px para ajustar o espacamento do header */
+    padding-bottom: 10px; /* Ajuste o valor em px para ajustar o espacamento do header */
 }
+
+
+/* Garante que o ícone tenha o tamanho correto e não quebre */
+.nav-whatsapp img {
+    width: 30px !important;
+    height: 30px !important;
+    display: block;
+    object-fit: contain;
+     margin-top: 0px; /* Empurra o texto para baixo em relação ao topo */
+    white-space: nowrap;
+    /* Mantenha as outras regras que você já configurou aqui */
+}
+
+/* Dá um espaço extra na direita do menu para o ícone não sumir da tela */
+ul, nav {
+    padding-right: 20px; 
+}
+
 
 nav ul {
     display: flex;
@@ -38,12 +60,38 @@ nav a {
    text-decoration: none;
    color: var(--dark-color);
    font-weight: 600;
+   
 }
 
 section {
     padding: 60px 5%;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+/* Garante que o texto fique em uma única linha */
+#nome-escola {
+    white-space: nowrap; 
+    font-size: 16px;     /* Ajuste o tamanho da fonte como preferir */
+    font-weight: bold;   /* Opcional: deixa o texto em negrito */
+    margin-top: 20px; /* Empurra o texto para baixo em relação ao topo */
+    white-space: nowrap;
+    /* Mantenha as outras regras que você já configurou aqui */
+}
+
+.link-whatsapp { /* Campo do ícone  do WhatsApp */
+    display: flex;
+    align-items: center;
+    color: #25D366; /* Opcional: Deixa o ícone com a cor verde oficial do WhatsApp */
+    transition: transform 0.2s;
+    padding-top: 10px;    /* Ajuste o valor em px para ajustar o espacamento do header */
+    padding-bottom: 15px; /* Ajuste o valor em px para ajustar o espacamento do header */
+}
+
+/* Efeito sutil de aumentar ao passar o mouse por cima */
+.link-whatsapp:hover {
+    transform: scale(1.1);
+    
 }
 
 #sobre {
@@ -53,14 +101,32 @@ section {
     text-align: center;
      color: var(--dark-color);
 }
-
-#sobre img {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    margin-bottom: 20px;
-    border: 4px solid var(--white);
+#logo {
+    display: flex;
+   width: 80px;
+    height: 80px;
+     gap: 20px; /* Aumente este número para afastar mais o nome da escola da logo*/
+ 
 }
+
+
+#destaque {
+    display: flex;
+    flex-direction: column; /* Alinha o h2, a img e o p em formato de coluna */
+    align-items: center;    /* Centraliza todos os elementos horizontalmente */
+    text-align: center;     /* Garante que o texto fique centralizado */
+    width: 100%;            /* Ocupa a largura total da tela */
+    padding: 40px 0;        /* Opcional: dá um espaço confortável no topo e na base */
+}
+
+#destaque img {
+    max-width: 70%;        /* Impede que a imagem estoure o tamanho da tela em telas menores */
+    height: auto;           /* Mantém a proporção da imagem */
+    margin: 20px 0;         /* Opcional: adiciona um espaço acima e abaixo da imagem */
+}
+
+
+
 h1 { color: var(--dark-color);}
 
 h2 {
@@ -69,7 +135,7 @@ h2 {
     color: var(--dark-color);
 }
 
-.projetos-container {
+.projetos-container {/* Ajuste os container de Projetos escola-Provas e Atividade-Calendário Acadêmico*/
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -88,72 +154,18 @@ h2 {
     max-width: 400px;
 }
 
-form {
-    background-color: var(--white);
-    padding: 40px;
-    border-radius: 16px;
-    max-width: 550px;
-    margin: 40px auto;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 25px rgba(0,0,0,0,05);
-    border: 1px solid #e2e8f0;
-}
 
-#contato h2 {
-   margin-bottom: 30px;
-   color: var(--dark-color);
 
-}
 
-.campo {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 20px;
-   color: var(--dark-color);
-}
 
-form label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
 
-}
 
-form input, form textarea {
-    padding: 14px;
-    border: 2px solid  rgb(144, 182, 216);
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 1rem;
-    background-color: #bcc8d3;
-}
 
-form textarea {
-    resize: vertical;
-    min-height: 120px;
 
-}
 
-form button {
-    margin-top: 10px;
-    padding: 16px;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 700;
-}
 
-form button:hover {
-    background-color: #2563eb;
-    box-shadow: 0 4px 12px rgba(37,99,235,0.2);
-}
 
-footer {
+footer {/* Ajuste rodapé*/
     text-align: center;
     padding: 20px;
     background-color: var(--dark-color);
@@ -178,15 +190,7 @@ footer {
     }
 }
 
-#btn-tema {
-    padding: 5px 12px;
-    cursor: pointer;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 15px;
-    font-weight: bold;
-}
+
 
 .dark-theme {
     --light-bg:#0f172a;
@@ -201,3 +205,4 @@ footer {
     background-color: #020617;
     color: #f1f5f9;
 }
+
